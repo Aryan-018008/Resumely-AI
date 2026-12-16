@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resumely AI - Resume Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"> -->
+
+    <link rel="icon" type="image/svg+xml" href="../static/assets/favicon.svg">
+    <link rel="stylesheet" href="../static/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">R</span>
+            Resumely<span class="logo-ai">AI.</span>
+        </a>
+
+        <div class="nav-right">
+            <span class="status-dot"></span>
+            <span>AI Resume Analyzer</span>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <!-- MAIN SECTION -->
+    <main class="main-container">
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                <span>✦</span> SMART RESUME INTELLIGENCE
+            </div>
+
+            <h1>
+                Your resume.<br>
+                Your next <span>opportunity.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover your resume's strengths, identify improvement
+                areas and get intelligent AI-powered feedback to make
+                your next application stronger.
+            </p>
+
+        </section>
+
+
+        <!-- UPLOAD SECTION -->
+        <section class="upload-section">
+
+            <div class="upload-heading">
+                <div>
+                    <h2>Analyze your resume</h2>
+                    <p>Upload your latest resume to get started.</p>
+                </div>
+
+                <div class="pdf-icon">PDF</div>
+            </div>
+
+
+            <form id="analyzeForm">
+
+                <div class="upload-box" id="dropZone">
+
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        name="resume"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 16V4M7 9L12 4L17 9"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                            <path d="M4 16V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V16"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Drop your resume here</h3>
+
+                    <p>
+                        or <button type="button" id="browseBtn" class="browse-btn">browse files</button>
+                        from your device
+                    </p>
+
+                    <span class="upload-info">
+                        PDF FORMAT ONLY · MAXIMUM 5 MB
+                    </span>
+
+                    <div id="fileSelected" class="file-selected"></div>
+
+                </div>
+
+
+                <div class="upload-footer">
+
+                    <div class="privacy-info">
+                        <span>♢</span>
+                        Your resume is used for analysis only.
+                    </div>
+
+                    <span class="file-requirement">
+                        <span class="requirement-dot"></span>
+                        PDF supported
+                    </span>
+
+                </div>
+
+
+                <div class="error-message" id="formError"></div>
+
+
+                <button type="submit" class="analyze-btn" id="analyzeBtn">
+
+                    <span id="buttonText">Analyze my resume</span>
+
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ANALYSIS LOADER -->
+        <section id="loadingSection" class="loading-section hidden">
+
+            <div class="loader"></div>
+
+            <h3>Analyzing your resume...</h3>
+
+            <p>Our AI is reviewing your resume. Please wait.</p>
+
+        </section>
+
+
+        <!-- RESULTS SECTION -->
+        <section id="resultsSection" class="results-section hidden">
+
+            <div class="results-header">
+                <div>
+                    <span class="results-label">ANALYSIS COMPLETE</span>
+                    <h2>Your resume insights</h2>
+                    <p>Here's what our AI found in your resume.</p>
+                </div>
+
+                <button id="resetBtn" class="reset-btn">
+                    ↻ Analyze another
+                </button>
+            </div>
+
+
+            <!-- SCORE -->
+            <div class="score-card">
+
+                <div class="score-info">
+                    <span class="result-caption">OVERALL RESUME SCORE</span>
+                    <h3 id="scoreValue">--<small>/100</small></h3>
+                    <p id="scoreFeedback">Your resume analysis score</p>
+                </div>
+
+                <div class="score-circle" id="scoreCircle">
+                    <div>
+                        <strong id="circleScore">--</strong>
+                        <small>OUT OF 100</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <span class="result-icon green">✓</span>
+                    <h3 id="strengthCount">0</h3>
+                    <p>Key Strengths</p>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-icon orange">!</span>
+                    <h3 id="weaknessCount">0</h3>
+                    <p>Improvement Areas</p>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-icon blue">✦</span>
+                    <h3 id="suggestionCount">0</h3>
+                    <p>AI Suggestions</p>
+                </div>
+
+            </div>
+
+
+            <!-- SKILLS -->
+            <div class="result-panel">
+
+                <div class="panel-heading">
+                    <h3>Skills identified</h3>
+                    <span>SKILL ANALYSIS</span>
+                </div>
+
+                <div id="skillsList" class="skills-list">
+                    No skills identified.
+                </div>
+
+            </div>
+
+
+            <!-- STRENGTHS -->
+            <div class="result-panel">
+
+                <div class="panel-heading">
+                    <h3>Resume strengths</h3>
+                    <span class="positive-label">WHAT WORKS WELL</span>
+                </div>
+
+                <div id="strengthsList" class="feedback-list"></div>
+
+            </div>
+
+
+            <!-- WEAKNESSES -->
+            <div class="result-panel">
+
+                <div class="panel-heading">
+                    <h3>Areas to improve</h3>
+                    <span class="warning-label">NEEDS ATTENTION</span>
+                </div>
+
+                <div id="weaknessesList" class="feedback-list"></div>
+
+            </div>
+
+
+            <!-- SUGGESTIONS -->
+            <div class="result-panel">
+
+                <div class="panel-heading">
+                    <h3>AI recommendations</h3>
+                    <span>PERSONALIZED INSIGHTS</span>
+                </div>
+
+                <div id="suggestionsList" class="feedback-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="features-section">
+
+            <div class="feature">
+                <div class="feature-icon">◎</div>
+                <h3>ATS Insights</h3>
+                <p>Understand your resume's ATS readiness.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">✧</div>
+                <h3>AI Intelligence</h3>
+                <p>Discover strengths and improvement areas.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">↗</div>
+                <h3>Career Growth</h3>
+                <p>Get practical recommendations to improve.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+           <p>© 2026 Resumely AI | Made By Aryan Bharadwaj.</p>
+
+    </footer>
+
+
+    <script src="../static/script.js"></script>
+
+</body>
+</html>

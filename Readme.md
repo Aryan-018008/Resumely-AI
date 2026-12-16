@@ -1,0 +1,1 @@
+Resumely AI – An AI-powered resume analyzer that evaluates your resume, identifies strengths and weaknesses, and provides actionable suggestions to improve your career opportunities.
