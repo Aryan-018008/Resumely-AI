@@ -1,10 +1,8 @@
 
-/* ==========================================
-   RESUMELY AI - FRONTEND JAVASCRIPT
-========================================== */
+/* Resumely AI */
 
 
-/* DOM ELEMENTS */
+/* Doms */
 
 const fileInput = document.getElementById("resumeFile");
 const dropZone = document.getElementById("dropZone");
@@ -23,9 +21,7 @@ const resultsSection = document.getElementById("resultsSection");
 const resetBtn = document.getElementById("resetBtn");
 
 
-/* ==========================================
-   1. FILE UPLOAD
-========================================== */
+/*Upload File*/
 
 function validateFile(file) {
 
